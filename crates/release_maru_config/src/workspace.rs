@@ -1,0 +1,11 @@
+use crate::{default_git_release_enable, default_git_release_name};
+use serde::{Deserialize, Serialize};
+use smol_str::SmolStr;
+
+#[derive(Debug, Default, Clone, Serialize, Deserialize)]
+pub struct WorkspaceConfig {
+	#[serde(default = "default_git_release_enable", skip_serializing_if = "Option::is_none")]
+	pub git_release_enable: Option<bool>,
+	#[serde(default = "default_git_release_name", skip_serializing_if = "Option::is_none")]
+	pub git_release_name: Option<SmolStr>,
+}

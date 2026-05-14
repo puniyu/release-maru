@@ -1,0 +1,30 @@
+[workspace]
+members = ["crates/*", "release_maru"]
+resolver = "2"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+
+[workspace.package]
+authors = ["wuliya <3369906077@qq.com>"]
+license = "MIT"
+readme = "README.md"
+homepage = "https://github.com/puniyu/release-maru"
+repository = "https://github.com/puniyu/release-maru"
+edition = "2024"
+rust-version = "1.88.0"
+
+[workspace.dependencies]
+thiserror = { version = "2.0.18" }
+serde = { version = "1.0.228", features = ["derive"] }
+smol_str = { version = "0.3.6", features = ["serde"] }
+
+[profile.release]
+lto = "fat"
+opt-level = "z"
+incremental = false
+
+[profile.dev]
+lto = false
+opt-level = 1
+incremental = true
